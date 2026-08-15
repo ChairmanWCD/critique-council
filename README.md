@@ -45,7 +45,9 @@ critique-council/
 
 ### Web prototype (no install)
 
-Open [`web/index.html`](web/index.html) in a browser, add your OpenAI API key, upload an image, and run. All logic is inline — no build step. Runs directly against the OpenAI Chat Completions API (vision + JSON mode).
+**Live demo:** https://chairmanwcd.github.io/whitecranelabs.com/Critique_Council_Live.html
+
+Or open [`web/index.html`](web/index.html) locally in a browser, add your OpenAI API key, upload an image, and run. All logic is inline — no build step. Runs directly against the OpenAI Chat Completions API (vision + JSON mode).
 
 ### Python reference app (Gradio)
 
