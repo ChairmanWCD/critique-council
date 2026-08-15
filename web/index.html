@@ -64,10 +64,20 @@ html[data-theme="dark"] #toggleIcon .icon-sun { display: none; }
 .toggle-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); }
 
 /* WELCOME */
-.welcome { text-align: center; padding: 0; border-bottom: 1px solid var(--rule); background: linear-gradient(to bottom, var(--paper), var(--paper-2)); position: relative; overflow: hidden; }
-.welcome-eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--professor); margin-bottom: 1rem; padding: 3rem 2rem 0; }
-.welcome-title { width: 100%; max-width: 1200px; height: auto; display: block; margin: 0 auto; padding: 0; }
-.welcome-sub { font-size: 14px; color: var(--ink-3); max-width: 500px; margin: 2rem auto 3rem; line-height: 1.75; }
+.welcome { position: relative; border-bottom: 1px solid var(--rule); overflow: hidden; background: var(--ink); text-align: center; }
+.welcome-hero { width: 100%; height: 340px; object-fit: cover; object-position: center; display: block; }
+@media (min-width: 640px) { .welcome-hero { height: 440px; } }
+@media (min-width: 1024px) { .welcome-hero { height: 540px; } }
+.welcome-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 85%); pointer-events: none; }
+.welcome-content { position: absolute; inset-x: 0; bottom: 0; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.welcome-h1 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 400; line-height: 1.15; color: #fff; margin: 0; text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
+.welcome-h1 em { font-style: italic; color: #fff; }
+.welcome-content .critic-trio { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); backdrop-filter: blur(6px); }
+.welcome-content .trio-name { color: #fff; }
+.welcome-content .trio-model { color: rgba(255,255,255,0.6); }
+.welcome-content .trio-item { border-color: rgba(255,255,255,0.22); }
+/* Keep welcome-sub for any use but unused in current hero */
+.welcome-sub { font-size: 14px; color: var(--ink-3); max-width: 500px; margin: 2rem auto 3rem; line-height: 1.75; display: none; }
 .critic-trio { display: inline-flex; gap: 0; border: 1px solid var(--rule-med); overflow: hidden; }
 .trio-item { display: flex; align-items: center; gap: 7px; padding: 6px 14px; border-right: 1px solid var(--rule-med); font-size: 12px; }
 .trio-item:last-child { border-right: none; }
@@ -236,13 +246,15 @@ html[data-theme="dark"] #toggleIcon .icon-sun { display: none; }
 </div>
 
 <div class="welcome">
-  <div class="welcome-eyebrow">AI Pedagogy · White Crane Labs</div>
-  <img src="assets/header-title.png" alt="The Critique Council" class="welcome-title">
-  <p class="welcome-sub">Upload a piece. Choose who you want to hear from. Get honest, differentiated feedback from three distinct AI critics — so you walk into your next critique prepared.</p>
-  <div class="critic-trio">
+  <img src="assets/header-title.png" alt="The Critique Council" class="welcome-hero">
+  <div class="welcome-overlay"></div>
+  <div class="welcome-content">
+    <h1 class="welcome-h1">Your work deserves<br><em>more than one opinion.</em></h1>
+    <div class="critic-trio">
     <div class="trio-item"><span class="trio-dot" style="background:var(--student)"></span><span class="trio-name">Student Peer</span><span class="trio-model">gpt-4o-mini</span></div>
     <div class="trio-item"><span class="trio-dot" style="background:var(--professor)"></span><span class="trio-name">Studio Professor</span><span class="trio-model">gpt-4o</span></div>
     <div class="trio-item"><span class="trio-dot" style="background:var(--critic)"></span><span class="trio-name">Art Critic</span><span class="trio-model">gpt-4o</span></div>
+    </div>
   </div>
 </div>
 
