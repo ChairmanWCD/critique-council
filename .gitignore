@@ -1,0 +1,19 @@
+# Secrets — never commit keys
+.env
+.env.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / misc
+node_modules/
+.DS_Store
+
+# Generated artifacts (downloaded images / reports from the app)
+output/
+downloads/
